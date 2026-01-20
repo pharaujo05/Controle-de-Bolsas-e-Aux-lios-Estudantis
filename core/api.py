@@ -1,5 +1,5 @@
 from ninja import NinjaAPI, Schema
-from typing import List
+from typing import List, Optional
 from .models import Aluno, Concessao, TipoAuxilio
 from django.shortcuts import get_object_or_404
 from datetime import date
@@ -7,7 +7,7 @@ from datetime import date
 api = NinjaAPI()
 
 class AlunoSchema(Schema):
-    id: int = None
+    id: Optional[int] = None
     nome_completo: str
     matricula: str
     cpf: str
@@ -20,7 +20,7 @@ class TipoAuxilioSchema(Schema):
     valor_padrao: float
 
 class ConcessaoSchema(Schema):
-    id: int = None
+    id: Optional[int] = None
     aluno_id: int
     tipo_auxilio_id: int
     data_inicio: date
@@ -38,13 +38,14 @@ class ConcessaoOutSchema(Schema):
 
 @api.get("/alunos", response=List[AlunoSchema])
 def listar_alunos(request):
-    return Aluno.objects.all()
+    return list(Aluno.objects.all())
 
 @api.post("/alunos", response=AlunoSchema)
 def criar_aluno(request, payload: AlunoSchema):
-    aluno = Aluno.objects.create(**payload.dict(exclude={'id'}))
+    data = payload.dict(exclude={'id'})
+    aluno = Aluno.objects.create(**data)
     return aluno
 
 @api.get("/concessoes", response=List[ConcessaoOutSchema])
 def listar_concessoes(request):
-    return Concessao.objects.select_related('aluno', 'tipo_auxilio').all()
+    return list(Concessao.objects.select_related('aluno', 'tipo_auxilio').all())

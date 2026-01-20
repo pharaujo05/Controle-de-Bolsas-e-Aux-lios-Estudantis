@@ -7,16 +7,16 @@ class Aluno(models.Model):
     curso = models.CharField(max_length=100)
     renda_familiar = models.DecimalField(max_digits=10, decimal_places=2)
 
-    def __str__(self):
-        return self.nome_completo
+    def __str__(self) -> str:
+        return str(self.nome_completo)
 
 class TipoAuxilio(models.Model):
     nome = models.CharField(max_length=100)
     valor_padrao = models.DecimalField(max_digits=10, decimal_places=2)
     descricao = models.TextField()
 
-    def __str__(self):
-        return self.nome
+    def __str__(self) -> str:
+        return str(self.nome)
 
 class Concessao(models.Model):
     aluno = models.ForeignKey(Aluno, on_delete=models.CASCADE)
@@ -25,5 +25,5 @@ class Concessao(models.Model):
     data_fim = models.DateField()
     ativo = models.BooleanField(default=True)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.aluno} - {self.tipo_auxilio}"
