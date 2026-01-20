@@ -1,0 +1,29 @@
+from django.db import models
+
+class Aluno(models.Model):
+    nome_completo = models.CharField(max_length=255)
+    matricula = models.CharField(max_length=50, unique=True)
+    cpf = models.CharField(max_length=14, unique=True)
+    curso = models.CharField(max_length=100)
+    renda_familiar = models.DecimalField(max_digits=10, decimal_places=2)
+
+    def __str__(self):
+        return self.nome_completo
+
+class TipoAuxilio(models.Model):
+    nome = models.CharField(max_length=100)
+    valor_padrao = models.DecimalField(max_digits=10, decimal_places=2)
+    descricao = models.TextField()
+
+    def __str__(self):
+        return self.nome
+
+class Concessao(models.Model):
+    aluno = models.ForeignKey(Aluno, on_delete=models.CASCADE)
+    tipo_auxilio = models.ForeignKey(TipoAuxilio, on_delete=models.PROTECT)
+    data_inicio = models.DateField()
+    data_fim = models.DateField()
+    ativo = models.BooleanField(default=True)
+
+    def __str__(self):
+        return f"{self.aluno} - {self.tipo_auxilio}"

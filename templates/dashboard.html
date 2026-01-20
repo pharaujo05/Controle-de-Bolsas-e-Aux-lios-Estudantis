@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <h2>Painel de Controle</h2>
+    <p>Bem-vindo, {{ user.username }}!</p>
+
+    <div class="actions">
+        <!-- Future functionality like Add Student could go here -->
+    </div>
+
+    <h3>Lista de Concessões</h3>
+    <table id="concessoes-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Aluno</th>
+                <th>Curso</th>
+                <th>Auxílio</th>
+                <th>Valor</th>
+                <th>Início</th>
+                <th>Fim</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Populated by JS -->
+        </tbody>
+    </table>
+</div>
+{% endblock %}
