@@ -1,54 +1,3 @@
-{% extends 'base.html' %}
-
-{% block title %}Dashboard{% endblock %}
-
-{% block content %}
-<div class="dashboard-container">
-    <div class="dashboard-header">
-        <h2>Painel de Controle</h2>
-        <div class="user-info">Bem-vindo, <strong>{{ user.username }}</strong></div>
-    </div>
-
-    <div class="stats-grid">
-        <div class="stat-card">
-            <h3>Alunos Ativos</h3>
-            <div class="stat-value" id="count-alunos">0</div>
-        </div>
-        <div class="stat-card">
-            <h3>Bolsas Ativas</h3>
-            <div class="stat-value" id="count-bolsas">0</div>
-        </div>
-        <div class="stat-card">
-            <h3>Total Auxílios</h3>
-            <div class="stat-value" id="count-auxilios">0</div>
-        </div>
-    </div>
-
-    <div class="actions">
-        <button class="btn-primary" id="btn-add-aluno">Cadastrar Aluno</button>
-        <button class="btn-secondary" id="btn-add-concessao">Nova Concessão</button>
-    </div>
-
-    <div class="table-container">
-        <h3>Gestão de Bolsas e Auxílios</h3>
-        <table id="concessoes-table">
-            <thead>
-                <tr>
-                    <th>Aluno</th>
-                    <th>Auxílio</th>
-                    <th>Valor</th>
-                    <th>Vigência</th>
-                    <th>Status</th>
-                    <th>Ações</th>
-                </tr>
-            </thead>
-            <tbody>
-                <!-- Populated by JS -->
-            </tbody>
-        </table>
-    </div>
-</div>
-
 <!-- Modal de Cadastro -->
 <div id="modal" class="modal" style="display:none;">
     <div class="modal-content">
@@ -59,25 +8,27 @@
         <div id="modal-body">
             <!-- Form Aluno -->
             <form id="form-aluno" style="display:none;">
-                <div class="form-group">
-                    <label>Nome Completo</label>
-                    <input type="text" id="aluno-nome" required>
-                </div>
-                <div class="form-group">
-                    <label>Matrícula</label>
-                    <input type="text" id="aluno-matricula" required>
-                </div>
-                <div class="form-group">
-                    <label>CPF</label>
-                    <input type="text" id="aluno-cpf" required>
-                </div>
-                <div class="form-group">
-                    <label>Curso</label>
-                    <input type="text" id="aluno-curso" required>
-                </div>
-                <div class="form-group">
-                    <label>Renda Familiar</label>
-                    <input type="number" step="0.01" id="aluno-renda" required>
+                <div class="form-grid">
+                    <div class="form-group full-width">
+                        <label>Nome Completo</label>
+                        <input type="text" id="aluno-nome" placeholder="Ex: João Silva" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Matrícula</label>
+                        <input type="text" id="aluno-matricula" placeholder="000000" required>
+                    </div>
+                    <div class="form-group">
+                        <label>CPF</label>
+                        <input type="text" id="aluno-cpf" placeholder="000.000.000-00" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Curso</label>
+                        <input type="text" id="aluno-curso" placeholder="Ex: Engenharia" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Renda Familiar</label>
+                        <input type="number" step="0.01" id="aluno-renda" placeholder="R$ 0,00" required>
+                    </div>
                 </div>
                 <button type="submit" class="btn-primary">Salvar Aluno</button>
             </form>
@@ -92,15 +43,17 @@
                     <label>Tipo de Auxílio/Bolsa</label>
                     <select id="concessao-auxilio" required></select>
                 </div>
-                <div class="form-group">
-                    <label>Data Início</label>
-                    <input type="date" id="concessao-inicio" required>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Data Início</label>
+                        <input type="date" id="concessao-inicio" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Data Fim</label>
+                        <input type="date" id="concessao-fim" required>
+                    </div>
                 </div>
-                <div class="form-group">
-                    <label>Data Fim</label>
-                    <input type="date" id="concessao-fim" required>
-                </div>
-                <button type="submit" class="btn-primary">Salvar Concessão</button>
+                <button type="submit" class="btn-primary">Confirmar Concessão</button>
             </form>
         </div>
     </div>
