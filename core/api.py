@@ -25,7 +25,7 @@ class ConcessaoSchema(Schema):
     tipo_auxilio_id: int
     data_inicio: date
     data_fim: date
-    ativo: bool
+    status: str
 
 class ConcessaoOutSchema(Schema):
     id: int
@@ -33,7 +33,7 @@ class ConcessaoOutSchema(Schema):
     tipo_auxilio: TipoAuxilioSchema
     data_inicio: date
     data_fim: date
-    ativo: bool
+    status: str
 
 
 @api.get("/alunos", response=List[AlunoSchema])
