@@ -4,30 +4,56 @@
 
 {% block content %}
 <div class="dashboard-container">
-    <h2>Painel de Controle</h2>
-    <p>Bem-vindo, {{ user.username }}!</p>
-
-    <div class="actions">
-        <!-- Future functionality like Add Student could go here -->
+    <div class="dashboard-header">
+        <h2>Painel de Controle</h2>
+        <div class="user-info">Bem-vindo, <strong>{{ user.username }}</strong></div>
     </div>
 
-    <h3>Lista de Concessões</h3>
-    <table id="concessoes-table">
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Aluno</th>
-                <th>Curso</th>
-                <th>Auxílio</th>
-                <th>Valor</th>
-                <th>Início</th>
-                <th>Fim</th>
-                <th>Status</th>
-            </tr>
-        </thead>
-        <tbody>
-            <!-- Populated by JS -->
-        </tbody>
-    </table>
+    <div class="stats-grid">
+        <div class="stat-card">
+            <h3>Alunos Ativos</h3>
+            <div class="stat-value" id="count-alunos">0</div>
+        </div>
+        <div class="stat-card">
+            <h3>Bolsas Ativas</h3>
+            <div class="stat-value" id="count-bolsas">0</div>
+        </div>
+        <div class="stat-card">
+            <h3>Total Auxílios</h3>
+            <div class="stat-value" id="count-auxilios">0</div>
+        </div>
+    </div>
+
+    <div class="actions">
+        <button class="btn-primary" id="btn-add-aluno">Cadastrar Aluno</button>
+        <button class="btn-secondary" id="btn-add-concessao">Nova Concessão</button>
+    </div>
+
+    <div class="table-container">
+        <h3>Gestão de Bolsas e Auxílios</h3>
+        <table id="concessoes-table">
+            <thead>
+                <tr>
+                    <th>Aluno</th>
+                    <th>Auxílio</th>
+                    <th>Valor</th>
+                    <th>Vigência</th>
+                    <th>Status</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Populated by JS -->
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Simple Modal (Stubbed for now) -->
+<div id="modal" class="modal" style="display:none;">
+    <div class="modal-content">
+        <span class="close">&times;</span>
+        <div id="modal-body"></div>
+    </div>
 </div>
 {% endblock %}

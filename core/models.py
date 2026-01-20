@@ -19,11 +19,17 @@ class TipoAuxilio(models.Model):
         return str(self.nome)
 
 class Concessao(models.Model):
+    STATUS_CHOICES = [
+        ('ativo', 'Ativo'),
+        ('cancelado', 'Cancelado'),
+        ('suspenso', 'Suspenso'),
+        ('finalizado', 'Finalizado'),
+    ]
     aluno = models.ForeignKey(Aluno, on_delete=models.CASCADE)
     tipo_auxilio = models.ForeignKey(TipoAuxilio, on_delete=models.PROTECT)
     data_inicio = models.DateField()
     data_fim = models.DateField()
-    ativo = models.BooleanField(default=True)
+    status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='ativo')
 
     def __str__(self) -> str:
         return f"{self.aluno} - {self.tipo_auxilio}"
