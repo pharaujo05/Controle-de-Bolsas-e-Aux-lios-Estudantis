@@ -113,7 +113,6 @@ document.addEventListener('DOMContentLoaded', () => {
         formConcessao.style.display = "block";
         modal.style.display = "block";
         
-        // Load options
         fetch('/api/options/')
             .then(res => res.json())
             .then(data => {
@@ -126,6 +125,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     formAluno.onsubmit = (e) => {
         e.preventDefault();
+        const btn = formAluno.querySelector('button[type="submit"]');
+        btn.disabled = true;
+        btn.textContent = 'Salvando...';
+
         const data = {
             nome: document.getElementById('aluno-nome').value,
             matricula: document.getElementById('aluno-matricula').value,
@@ -137,15 +140,27 @@ document.addEventListener('DOMContentLoaded', () => {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', 'X-CSRFToken': getCookie('csrftoken') },
             body: JSON.stringify(data)
-        }).then(() => {
-            modal.style.display = "none";
-            updateStats();
-            formAluno.reset();
+        }).then(res => {
+            if (res.ok) {
+                modal.style.display = "none";
+                updateStats();
+                formAluno.reset();
+                alert('Aluno cadastrado com sucesso!');
+            } else {
+                alert('Erro ao cadastrar aluno. Verifique os dados (CPF ou Matrícula já podem existir).');
+            }
+        }).finally(() => {
+            btn.disabled = false;
+            btn.textContent = 'Salvar Aluno';
         });
     };
 
     formConcessao.onsubmit = (e) => {
         e.preventDefault();
+        const btn = formConcessao.querySelector('button[type="submit"]');
+        btn.disabled = true;
+        btn.textContent = 'Salvando...';
+
         const data = {
             aluno_id: parseInt(document.getElementById('concessao-aluno').value),
             auxilio_id: parseInt(document.getElementById('concessao-auxilio').value),
@@ -156,11 +171,19 @@ document.addEventListener('DOMContentLoaded', () => {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', 'X-CSRFToken': getCookie('csrftoken') },
             body: JSON.stringify(data)
-        }).then(() => {
-            modal.style.display = "none";
-            loadConcessoes();
-            updateStats();
-            formConcessao.reset();
+        }).then(res => {
+            if (res.ok) {
+                modal.style.display = "none";
+                loadConcessoes();
+                updateStats();
+                formConcessao.reset();
+                alert('Concessão realizada com sucesso!');
+            } else {
+                alert('Erro ao realizar concessão.');
+            }
+        }).finally(() => {
+            btn.disabled = false;
+            btn.textContent = 'Salvar Concessão';
         });
     };
 
