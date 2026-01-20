@@ -24,14 +24,15 @@ document.addEventListener('DOMContentLoaded', () => {
                 tableBody.innerHTML = '';
                 data.forEach(concessao => {
                     const tr = document.createElement('tr');
+                    tr.className = "hover:bg-slate-50 transition-colors";
                     const statusClass = `status-${concessao.status}`;
                     tr.innerHTML = `
-                        <td>${concessao.aluno.nome_completo}</td>
-                        <td>${concessao.tipo_auxilio.nome}</td>
-                        <td>R$ ${concessao.tipo_auxilio.valor_padrao.toFixed(2)}</td>
-                        <td>${concessao.data_inicio} até ${concessao.data_fim}</td>
-                        <td><span class="status-badge ${statusClass}">${concessao.status}</span></td>
-                        <td>
+                        <td class="px-6 py-4 font-medium text-slate-900">${concessao.aluno.nome_completo}</td>
+                        <td class="px-6 py-4 text-slate-600">${concessao.tipo_auxilio.nome}</td>
+                        <td class="px-6 py-4 font-semibold text-blue-600">R$ ${concessao.tipo_auxilio.valor_padrao.toFixed(2)}</td>
+                        <td class="px-6 py-4 text-sm text-slate-500">${concessao.data_inicio} até ${concessao.data_fim}</td>
+                        <td class="px-6 py-4"><span class="status-badge ${statusClass}">${concessao.status}</span></td>
+                        <td class="px-6 py-4">
                             <select class="status-select" data-id="${concessao.id}">
                                 <option value="ativo" ${concessao.status === 'ativo' ? 'selected' : ''}>Ativar</option>
                                 <option value="cancelado" ${concessao.status === 'cancelado' ? 'selected' : ''}>Cancelar</option>
@@ -84,34 +85,34 @@ document.addEventListener('DOMContentLoaded', () => {
     const formConcessao = document.getElementById('form-concessao');
     const modalTitle = document.getElementById('modal-title');
 
+    function hideModal() {
+        modal.classList.add('hidden');
+        formAluno.classList.add('hidden');
+        formConcessao.classList.add('hidden');
+    }
+
     if (closeBtn) {
-        closeBtn.onclick = () => {
-            modal.style.display = "none";
-            formAluno.style.display = "none";
-            formConcessao.style.display = "none";
-        };
+        closeBtn.onclick = hideModal;
     }
 
     window.onclick = (event) => {
         if (event.target == modal) {
-            modal.style.display = "none";
-            formAluno.style.display = "none";
-            formConcessao.style.display = "none";
+            hideModal();
         }
     }
 
     document.getElementById('btn-add-aluno')?.addEventListener('click', () => {
         modalTitle.textContent = "Cadastrar Novo Aluno";
-        formAluno.style.display = "block";
-        formConcessao.style.display = "none";
-        modal.style.display = "block";
+        formAluno.classList.remove('hidden');
+        formConcessao.classList.add('hidden');
+        modal.classList.remove('hidden');
     });
 
     document.getElementById('btn-add-concessao')?.addEventListener('click', () => {
         modalTitle.textContent = "Nova Concessão de Bolsa/Auxílio";
-        formAluno.style.display = "none";
-        formConcessao.style.display = "block";
-        modal.style.display = "block";
+        formAluno.classList.add('hidden');
+        formConcessao.classList.remove('hidden');
+        modal.classList.remove('hidden');
         
         fetch('/api/options/')
             .then(res => res.json())
@@ -142,12 +143,11 @@ document.addEventListener('DOMContentLoaded', () => {
             body: JSON.stringify(data)
         }).then(res => {
             if (res.ok) {
-                modal.style.display = "none";
+                hideModal();
                 updateStats();
                 formAluno.reset();
-                alert('Aluno cadastrado com sucesso!');
             } else {
-                alert('Erro ao cadastrar aluno. Verifique os dados (CPF ou Matrícula já podem existir).');
+                alert('Erro ao cadastrar aluno.');
             }
         }).finally(() => {
             btn.disabled = false;
@@ -173,17 +173,16 @@ document.addEventListener('DOMContentLoaded', () => {
             body: JSON.stringify(data)
         }).then(res => {
             if (res.ok) {
-                modal.style.display = "none";
+                hideModal();
                 loadConcessoes();
                 updateStats();
                 formConcessao.reset();
-                alert('Concessão realizada com sucesso!');
             } else {
                 alert('Erro ao realizar concessão.');
             }
         }).finally(() => {
             btn.disabled = false;
-            btn.textContent = 'Salvar Concessão';
+            btn.textContent = 'Confirmar Concessão';
         });
     };
 

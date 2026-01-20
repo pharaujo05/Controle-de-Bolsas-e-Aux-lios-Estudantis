@@ -4,28 +4,29 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}Sistema de Bolsas{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="/static/style.css">
 </head>
-<body>
-    <header>
-        <nav>
-            <h1>Controle de Bolsas</h1>
-            <ul>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+    <header class="bg-slate-900 text-white shadow-lg">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-16">
+            <h1 class="text-xl font-bold tracking-tight">Controle de Bolsas</h1>
+            <ul class="flex items-center space-x-4">
                 {% if user.is_authenticated %}
                     <li>
-                        <form action="{% url 'logout' %}" method="post" style="display:inline;">
+                        <form action="{% url 'logout' %}" method="post" class="inline">
                             {% csrf_token %}
-                            <button type="submit" class="link-button">Sair</button>
+                            <button type="submit" class="text-sm font-medium hover:text-slate-300 transition-colors">Sair</button>
                         </form>
                     </li>
                 {% else %}
-                    <li><a href="{% url 'login' %}">Login</a></li>
+                    <li><a href="{% url 'login' %}" class="text-sm font-medium hover:text-slate-300 transition-colors">Login</a></li>
                 {% endif %}
             </ul>
         </nav>
     </header>
 
-    <main class="container">
+    <main class="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8">
         {% block content %}
         {% endblock %}
     </main>

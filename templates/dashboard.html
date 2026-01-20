@@ -3,108 +3,145 @@
 {% block title %}Dashboard{% endblock %}
 
 {% block content %}
-<div class="dashboard-container">
-    <div class="dashboard-header">
-        <h2>Painel de Controle</h2>
-        <div class="user-info">Bem-vindo, <strong>{{ user.username }}</strong></div>
-    </div>
-
-    <div class="stats-grid">
-        <div class="stat-card">
-            <h3>Alunos Ativos</h3>
-            <div class="stat-value" id="count-alunos">0</div>
+<div class="space-y-8">
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+            <h2 class="text-3xl font-bold text-slate-900">Painel de Controle</h2>
+            <p class="text-slate-500">Gestão de auxílios e bolsas estudantis</p>
         </div>
-        <div class="stat-card">
-            <h3>Bolsas Ativas</h3>
-            <div class="stat-value" id="count-bolsas">0</div>
-        </div>
-        <div class="stat-card">
-            <h3>Total Auxílios</h3>
-            <div class="stat-value" id="count-auxilios">0</div>
+        <div class="bg-white px-4 py-2 rounded-lg shadow-sm border border-slate-200 inline-flex items-center gap-2">
+            <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
+            <span class="text-sm font-medium text-slate-700">Bem-vindo, <strong>{{ user.username }}</strong></span>
         </div>
     </div>
 
-    <div class="actions">
-        <button class="btn-primary" id="btn-add-aluno">Cadastrar Aluno</button>
-        <button class="btn-secondary" id="btn-add-concessao">Nova Concessão</button>
+    <!-- Stats Section -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 hover:shadow-md transition-shadow">
+            <h3 class="text-sm font-semibold text-slate-500 uppercase tracking-wider mb-2">Alunos Ativos</h3>
+            <div class="flex items-baseline gap-2">
+                <span class="text-4xl font-bold text-slate-900" id="count-alunos">0</span>
+                <span class="text-green-600 text-sm font-medium">Cadastrados</span>
+            </div>
+        </div>
+        <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 hover:shadow-md transition-shadow">
+            <h3 class="text-sm font-semibold text-slate-500 uppercase tracking-wider mb-2">Bolsas Ativas</h3>
+            <div class="flex items-baseline gap-2">
+                <span class="text-4xl font-bold text-blue-600" id="count-bolsas">0</span>
+                <span class="text-blue-600 text-sm font-medium">Vigentes</span>
+            </div>
+        </div>
+        <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 hover:shadow-md transition-shadow">
+            <h3 class="text-sm font-semibold text-slate-500 uppercase tracking-wider mb-2">Tipos de Auxílio</h3>
+            <div class="flex items-baseline gap-2">
+                <span class="text-4xl font-bold text-slate-900" id="count-auxilios">0</span>
+                <span class="text-slate-500 text-sm font-medium">Disponíveis</span>
+            </div>
+        </div>
     </div>
 
-    <div class="table-container">
-        <h3>Gestão de Bolsas e Auxílios</h3>
-        <table id="concessoes-table">
-            <thead>
-                <tr>
-                    <th>Aluno</th>
-                    <th>Auxílio</th>
-                    <th>Valor</th>
-                    <th>Vigência</th>
-                    <th>Status</th>
-                    <th>Ações</th>
-                </tr>
-            </thead>
-            <tbody>
-                <!-- Populated by JS -->
-            </tbody>
-        </table>
+    <!-- Actions Section -->
+    <div class="flex flex-wrap gap-4">
+        <button id="btn-add-aluno" 
+            class="flex items-center gap-2 px-6 py-3 bg-blue-600 text-white font-bold rounded-xl hover:bg-blue-700 shadow-lg shadow-blue-200 transition-all active:scale-95">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></path></svg>
+            Cadastrar Aluno
+        </button>
+        <button id="btn-add-concessao" 
+            class="flex items-center gap-2 px-6 py-3 bg-slate-900 text-white font-bold rounded-xl hover:bg-slate-800 shadow-lg shadow-slate-200 transition-all active:scale-95">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></path></svg>
+            Nova Concessão
+        </button>
+    </div>
+
+    <!-- Table Section -->
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="px-6 py-4 border-b border-slate-100 bg-slate-50/50">
+            <h3 class="text-lg font-bold text-slate-800">Gestão de Benefícios</h3>
+        </div>
+        <div class="overflow-x-auto">
+            <table id="concessoes-table" class="w-full text-left border-collapse">
+                <thead>
+                    <tr class="bg-slate-50 text-slate-500 text-xs uppercase tracking-wider">
+                        <th class="px-6 py-4 font-semibold">Aluno</th>
+                        <th class="px-6 py-4 font-semibold">Auxílio</th>
+                        <th class="px-6 py-4 font-semibold">Valor</th>
+                        <th class="px-6 py-4 font-semibold">Vigência</th>
+                        <th class="px-6 py-4 font-semibold">Status</th>
+                        <th class="px-6 py-4 font-semibold">Ações</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <!-- Populated by JS -->
+                </tbody>
+            </table>
+        </div>
     </div>
 </div>
 
-<!-- Modal de Cadastro -->
-<div id="modal" class="modal" style="display:none;">
-    <div class="modal-content">
-        <div class="modal-header">
-            <h3 id="modal-title">Cadastro</h3>
-            <span class="close">&times;</span>
+<!-- Modal -->
+<div id="modal" class="modal fixed inset-0 z-[2000] hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="modal-content bg-white w-full max-w-lg rounded-2xl shadow-2xl overflow-hidden transform transition-all">
+        <div class="px-6 py-4 bg-slate-50 border-b border-slate-100 flex justify-between items-center">
+            <h3 id="modal-title" class="text-xl font-bold text-slate-900">Cadastro</h3>
+            <button class="close text-slate-400 hover:text-slate-600 transition-colors">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></path></svg>
+            </button>
         </div>
-        <div id="modal-body">
-            <!-- Form Aluno -->
-            <form id="form-aluno" style="display:none;">
-                <div class="form-grid">
-                    <div class="form-group full-width">
-                        <label>Nome Completo</label>
-                        <input type="text" id="aluno-nome" placeholder="Ex: João Silva" required>
-                    </div>
-                    <div class="form-group">
-                        <label>Matrícula</label>
-                        <input type="text" id="aluno-matricula" placeholder="000000" required>
-                    </div>
-                    <div class="form-group">
-                        <label>CPF</label>
-                        <input type="text" id="aluno-cpf" placeholder="000.000.000-00" required>
-                    </div>
-                    <div class="form-group">
-                        <label>Curso</label>
-                        <input type="text" id="aluno-curso" placeholder="Ex: Engenharia" required>
-                    </div>
-                    <div class="form-group">
-                        <label>Renda Familiar</label>
-                        <input type="number" step="0.01" id="aluno-renda" placeholder="R$ 0,00" required>
+        <div id="modal-body" class="p-6">
+            <!-- Forms are handled by JS to stay inside modal-body -->
+             <!-- Aluno Form -->
+            <form id="form-aluno" class="hidden space-y-4">
+                <div class="grid grid-cols-1 gap-4">
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-1">Nome Completo</label>
+                        <input type="text" id="aluno-nome" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none" placeholder="Ex: João Silva" required>
                     </div>
                 </div>
-                <button type="submit" class="btn-primary">Salvar Aluno</button>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-1">Matrícula</label>
+                        <input type="text" id="aluno-matricula" class="w-full px-4 py-3 rounded-xl border border-slate-200 outline-none" placeholder="000000" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-1">CPF</label>
+                        <input type="text" id="aluno-cpf" class="w-full px-4 py-3 rounded-xl border border-slate-200 outline-none" placeholder="000.000.000-00" required>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-1">Curso</label>
+                        <input type="text" id="aluno-curso" class="w-full px-4 py-3 rounded-xl border border-slate-200 outline-none" placeholder="Ex: Engenharia" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-1">Renda Familiar</label>
+                        <input type="number" step="0.01" id="aluno-renda" class="w-full px-4 py-3 rounded-xl border border-slate-200 outline-none" placeholder="R$ 0,00" required>
+                    </div>
+                </div>
+                <button type="submit" class="w-full py-4 bg-blue-600 text-white font-bold rounded-xl hover:bg-blue-700 transition-all shadow-lg shadow-blue-100 active:scale-95">Salvar Aluno</button>
             </form>
 
-            <!-- Form Concessão -->
-            <form id="form-concessao" style="display:none;">
-                <div class="form-group">
-                    <label>Aluno</label>
-                    <select id="concessao-aluno" required></select>
+            <!-- Concessão Form -->
+            <form id="form-concessao" class="hidden space-y-4">
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-1">Selecionar Aluno</label>
+                    <select id="concessao-aluno" class="w-full px-4 py-3 rounded-xl border border-slate-200 outline-none bg-white" required></select>
                 </div>
-                <div class="form-group">
-                    <label>Tipo de Auxílio/Bolsa</label>
-                    <select id="concessao-auxilio" required></select>
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-1">Tipo de Auxílio</label>
+                    <select id="concessao-auxilio" class="w-full px-4 py-3 rounded-xl border border-slate-200 outline-none bg-white" required></select>
                 </div>
-                <div class="form-grid">
-                    <div class="form-group">
-                        <label>Data Início</label>
-                        <input type="date" id="concessao-inicio" required>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-1">Data Início</label>
+                        <input type="date" id="concessao-inicio" class="w-full px-4 py-3 rounded-xl border border-slate-200 outline-none" required>
                     </div>
-                    <div class="form-group">
-                        <label>Data Fim</label>
-                        <input type="date" id="concessao-fim" required>
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-1">Data Fim</label>
+                        <input type="date" id="concessao-fim" class="w-full px-4 py-3 rounded-xl border border-slate-200 outline-none" required>
                     </div>
                 </div>
-                <button type="submit" class="btn-primary">Confirmar Concessão</button>
+                <button type="submit" class="w-full py-4 bg-blue-600 text-white font-bold rounded-xl hover:bg-blue-700 transition-all shadow-lg shadow-blue-100 active:scale-95">Confirmar Concessão</button>
             </form>
         </div>
     </div>
