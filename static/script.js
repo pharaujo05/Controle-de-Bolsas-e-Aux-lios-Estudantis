@@ -80,17 +80,89 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const modal = document.getElementById('modal');
     const closeBtn = document.querySelector('.close');
+    const formAluno = document.getElementById('form-aluno');
+    const formConcessao = document.getElementById('form-concessao');
+    const modalTitle = document.getElementById('modal-title');
+
     if (closeBtn) {
-        closeBtn.onclick = () => modal.style.display = "none";
+        closeBtn.onclick = () => {
+            modal.style.display = "none";
+            formAluno.style.display = "none";
+            formConcessao.style.display = "none";
+        };
+    }
+
+    window.onclick = (event) => {
+        if (event.target == modal) {
+            modal.style.display = "none";
+            formAluno.style.display = "none";
+            formConcessao.style.display = "none";
+        }
     }
 
     document.getElementById('btn-add-aluno')?.addEventListener('click', () => {
-        window.location.href = '/admin/core/aluno/add/';
+        modalTitle.textContent = "Cadastrar Novo Aluno";
+        formAluno.style.display = "block";
+        formConcessao.style.display = "none";
+        modal.style.display = "block";
     });
 
     document.getElementById('btn-add-concessao')?.addEventListener('click', () => {
-        window.location.href = '/admin/core/concessao/add/';
+        modalTitle.textContent = "Nova Concessão de Bolsa/Auxílio";
+        formAluno.style.display = "none";
+        formConcessao.style.display = "block";
+        modal.style.display = "block";
+        
+        // Load options
+        fetch('/api/options/')
+            .then(res => res.json())
+            .then(data => {
+                const selAluno = document.getElementById('concessao-aluno');
+                const selAuxilio = document.getElementById('concessao-auxilio');
+                selAluno.innerHTML = data.alunos.map(a => `<option value="${a.id}">${a.nome_completo}</option>`).join('');
+                selAuxilio.innerHTML = data.auxilios.map(a => `<option value="${a.id}">${a.nome}</option>`).join('');
+            });
     });
+
+    formAluno.onsubmit = (e) => {
+        e.preventDefault();
+        const data = {
+            nome: document.getElementById('aluno-nome').value,
+            matricula: document.getElementById('aluno-matricula').value,
+            cpf: document.getElementById('aluno-cpf').value,
+            curso: document.getElementById('aluno-curso').value,
+            renda: parseFloat(document.getElementById('aluno-renda').value)
+        };
+        fetch('/api/aluno/add/', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'X-CSRFToken': getCookie('csrftoken') },
+            body: JSON.stringify(data)
+        }).then(() => {
+            modal.style.display = "none";
+            updateStats();
+            formAluno.reset();
+        });
+    };
+
+    formConcessao.onsubmit = (e) => {
+        e.preventDefault();
+        const data = {
+            aluno_id: parseInt(document.getElementById('concessao-aluno').value),
+            auxilio_id: parseInt(document.getElementById('concessao-auxilio').value),
+            data_inicio: document.getElementById('concessao-inicio').value,
+            data_fim: document.getElementById('concessao-fim').value
+        };
+        fetch('/api/concessao/add/', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'X-CSRFToken': getCookie('csrftoken') },
+            body: JSON.stringify(data)
+        }).then(() => {
+            modal.style.display = "none";
+            loadConcessoes();
+            updateStats();
+            formConcessao.reset();
+        });
+    };
 
     loadConcessoes();
     updateStats();

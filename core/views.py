@@ -77,4 +77,4 @@ def update_status(request, pk):
 def get_options(request):
     alunos = list(Aluno.objects.values('id', 'nome_completo'))
     auxilios = list(TipoAuxilio.objects.values('id', 'nome'))
-    return JsonResponse({'alunos': alunos, 'auxilios:': auxilios})
+    return JsonResponse({'alunos': alunos, 'auxilios': auxilios})
