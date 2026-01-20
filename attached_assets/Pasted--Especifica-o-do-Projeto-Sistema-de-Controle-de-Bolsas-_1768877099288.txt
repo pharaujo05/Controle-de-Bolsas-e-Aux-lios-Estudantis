@@ -1,0 +1,54 @@
+# Especificação do Projeto: Sistema de Controle de Bolsas e Auxílios Estudantis
+
+Atue como um Engenheiro de Software Full Stack Python. Sua tarefa é criar um projeto Django configurado para rodar no ambiente Replit.
+
+## 1. Stack Tecnológica Obrigatória (Hard Constraints)
+Você deve utilizar ESTRITAMENTE as seguintes tecnologias e bibliotecas. Não substitua por alternativas.
+
+* **Linguagem:** Python 3.10+
+* **Framework Web:** `Django` (Versão 5.x estável).
+* **API Framework:** `django-ninja` (para criação de APIs RESTful rápidas baseadas em Pydantic).
+* **Frontend (Markup):** Django Templates (arquivos .html renderizados pelo backend).
+* **Frontend (Estilo):** CSS3 Puro (Vanilla CSS) com uso de Flexbox/Grid. Crie um arquivo `style.css` na pasta static.
+* **Frontend (Interatividade):** JavaScript ES6+ Puro (Vanilla JS). Use a `Fetch API` para comunicar o front-end com os endpoints do Django Ninja.
+* **Banco de Dados:** `sqlite3` (padrão do Django para desenvolvimento).
+* **Gerenciamento de Dependências:** Crie um arquivo `requirements.txt`.
+
+## 2. Arquitetura do Sistema
+
+### A. Autenticação e Usuários
+* Utilize o `django.contrib.auth` para gerenciamento de sessões.
+* Crie urls/views clássicas do Django para `/login`, `/logout` e `/cadastro`.
+* O formulário de cadastro deve criar um `User` padrão do Django.
+
+### B. Modelagem de Dados (DER) - `core/models.py`
+Implemente as seguintes tabelas com chaves estrangeiras (`ForeignKey`) corretas e `on_delete=models.CASCADE` ou `PROTECT` conforme a lógica:
+
+1.  **Modelo `Aluno`:**
+    * Campos: `nome_completo` (Char), `matricula` (Char, único), `cpf` (Char, único), `curso` (Char), `renda_familiar` (Decimal).
+2.  **Modelo `TipoAuxilio`:**
+    * Campos: `nome` (ex: Alimentação, Moradia), `valor_padrao` (Decimal), `descricao` (Text).
+3.  **Modelo `Concessao` (Tabela de Ligação):**
+    * Relacionamentos: ForeignKey para `Aluno` e ForeignKey para `TipoAuxilio`.
+    * Campos: `data_inicio` (Date), `data_fim` (Date), `ativo` (Boolean).
+
+### C. API com Django Ninja - `api.py`
+* Instancie `NinjaAPI` no arquivo principal de URLs ou em um arquivo `api.py`.
+* Crie **Schemas Pydantic** (`Schema`) para:
+    * `AlunoSchema` (entrada e saída).
+    * `ConcessaoSchema` (entrada e saída).
+* Crie endpoints (rotas) para:
+    * `GET /alunos`: Listar alunos.
+    * `POST /alunos`: Criar novo aluno.
+    * `GET /concessoes`: Listar quem recebe qual bolsa.
+
+### D. Interface do Usuário (UI)
+* **Dashboard (`dashboard.html`):** Uma página protegida (`@login_required`) que carrega a estrutura HTML vazia e usa um script JS (`script.js`) para buscar os dados na rota da API (`/api/concessoes`) e popular uma tabela HTML dinamicamente.
+
+## 3. Ordem de Execução
+1.  Crie o arquivo `requirements.txt` e instale as dependências.
+2.  Configure o projeto Django e o app `core`.
+3.  Escreva o `models.py` e execute as migrações.
+4.  Configure o Django Ninja e crie os Schemas/Endpoints.
+5.  Crie os templates HTML (Login e Dashboard) e os arquivos estáticos (CSS/JS).
+6.  Configure o comando de execução para o botão "Run" do Replit (`python manage.py runserver 0.0.0.0:8000`).
