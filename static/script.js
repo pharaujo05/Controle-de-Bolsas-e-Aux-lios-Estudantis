@@ -26,10 +26,11 @@ document.addEventListener('DOMContentLoaded', () => {
                     const tr = document.createElement('tr');
                     tr.className = "hover:bg-slate-50 transition-colors";
                     const statusClass = `status-${concessao.status}`;
+                    const displayValor = concessao.valor ? concessao.valor.toFixed(2) : concessao.tipo_auxilio.valor_padrao.toFixed(2);
                     tr.innerHTML = `
                         <td class="px-6 py-4 font-medium text-slate-900">${concessao.aluno.nome_completo}</td>
                         <td class="px-6 py-4 text-slate-600">${concessao.tipo_auxilio.nome}</td>
-                        <td class="px-6 py-4 font-semibold text-blue-600">R$ ${concessao.tipo_auxilio.valor_padrao.toFixed(2)}</td>
+                        <td class="px-6 py-4 font-semibold text-blue-600">R$ ${displayValor}</td>
                         <td class="px-6 py-4 text-sm text-slate-500">${concessao.data_inicio} até ${concessao.data_fim}</td>
                         <td class="px-6 py-4"><span class="status-badge ${statusClass}">${concessao.status}</span></td>
                         <td class="px-6 py-4">
@@ -164,6 +165,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const data = {
             aluno_id: parseInt(document.getElementById('concessao-aluno').value),
             auxilio_id: parseInt(document.getElementById('concessao-auxilio').value),
+            valor: parseFloat(document.getElementById('concessao-valor').value),
             data_inicio: document.getElementById('concessao-inicio').value,
             data_fim: document.getElementById('concessao-fim').value
         };

@@ -27,6 +27,7 @@ class Concessao(models.Model):
     ]
     aluno = models.ForeignKey(Aluno, on_delete=models.CASCADE)
     tipo_auxilio = models.ForeignKey(TipoAuxilio, on_delete=models.PROTECT)
+    valor = models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True)
     data_inicio = models.DateField()
     data_fim = models.DateField()
     status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='ativo')

@@ -56,6 +56,7 @@ def add_concessao(request):
         concessao = Concessao.objects.create(
             aluno=aluno,
             tipo_auxilio=auxilio,
+            valor=data.get('valor'),
             data_inicio=data['data_inicio'],
             data_fim=data['data_fim'],
             status='ativo'

@@ -23,6 +23,7 @@ class ConcessaoSchema(Schema):
     id: Optional[int] = None
     aluno_id: int
     tipo_auxilio_id: int
+    valor: Optional[float] = None
     data_inicio: date
     data_fim: date
     status: str
@@ -31,6 +32,7 @@ class ConcessaoOutSchema(Schema):
     id: int
     aluno: AlunoSchema
     tipo_auxilio: TipoAuxilioSchema
+    valor: Optional[float] = None
     data_inicio: date
     data_fim: date
     status: str
